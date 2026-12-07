@@ -15,6 +15,9 @@ parameters:
 - name: noCache
   type: boolean
   default: false
+- name: poolPriority
+  type: string
+  default: ""
 # Additional service connections needed by this pipeline that are not included
 # in the publishConfig.
 - name: additionalServiceConnections
@@ -31,6 +34,7 @@ stages:
     versionsRepoRef: ${{ parameters.versionsRepoRef }}
     sourceBuildPipelineRunId: ${{ parameters.sourceBuildPipelineRunId }}
     noCache: ${{ parameters.noCache }}
+    poolPriority: ${{ parameters.poolPriority }}
     additionalServiceConnections: ${{ parameters.additionalServiceConnections }}
 
     ${{ if eq(variables['Build.Reason'], 'PullRequest') }}:
