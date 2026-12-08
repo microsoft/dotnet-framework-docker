@@ -47,6 +47,7 @@ extends:
         stagesTemplateParameters:
           versionsRepoRef: VersionsRepo
           sourceBuildPipelineRunId: ${{ parameters.sourceBuildPipelineRunId }}
+          poolPriority: High
           noCache: ${{ parameters.noCache }}
           ${{ if contains(variables['Build.DefinitionName'], '-official') }}:
             additionalServiceConnections:
