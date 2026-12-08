@@ -1,10 +1,10 @@
 # escape=`
 
 ARG REPO=mcr.microsoft.com/dotnet/framework/runtime
-FROM $REPO:4.8-20261013-windowsservercore-ltsc2016
+FROM $REPO:4.8-20261208-windowsservercore-ltsc2016
 
 # Install NuGet CLI
-ENV NUGET_VERSION=7.9.0
+ENV NUGET_VERSION=8.0.0
 RUN mkdir "%ProgramFiles%\NuGet\latest" `
     && powershell -Command `
         $ProgressPreference = 'SilentlyContinue'; `
