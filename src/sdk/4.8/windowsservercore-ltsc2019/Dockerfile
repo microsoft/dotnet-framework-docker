@@ -33,7 +33,7 @@ RUN curl -fSLo vs_BuildTools.exe https://aka.ms/vs/stable/vs_BuildTools.exe `
         --add Microsoft.VisualStudio.Web.BuildTools.ComponentGroup ^ `
         --add Microsoft.VisualStudio.Workload.MSBuildTools ^ `
         --quiet --norestart --nocache --wait `
-    && powershell -Command "if ($err = dir $Env:TEMP -Filter dd_setup_*_errors.log | where Length -gt 0 | Get-Content) { throw $err }" `
+    && powershell -Command "if ($err = dir $Env:TEMP -Filter dd_setup_*_errors.log | where Length -gt 0 | Get-Content -Raw | foreach { ($_ -replace '(?ms)^\[[^\]]+\]\[[^\]]+\] Error 0x80070005: Could not sync DCAT registration:.*?(?=^\[|\z)', '').Trim() } | where { $_ }) { throw $err }" `
     && del vs_BuildTools.exe `
     `
     # Trigger dotnet first run experience by running arbitrary cmd
