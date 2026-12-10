@@ -39,6 +39,9 @@ extends:
   parameters:
     reposToExcludeFromScanning:
     - VersionsRepo
+    # Temporarily use Permissive network isolation policy to unblock
+    # .NET Framework image builds.
+    networkIsolationPolicy: Permissive,CFSClean,CFSClean2
     stages:
     - template: /eng/docker-tools/templates/stages/dotnet/publish-config-${{ iif(contains(variables['Build.DefinitionName'], '-official'), 'prod', 'nonprod') }}.yml@self
       parameters:
